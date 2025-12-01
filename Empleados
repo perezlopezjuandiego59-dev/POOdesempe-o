@@ -1,0 +1,44 @@
+from abc import ABC, abstractmethod
+
+class Empleado(ABC):
+    def __init__(self, nombre, apellido, identificacion, cargo):
+        self.__nombre = nombre
+        self.__apellido = apellido
+        self.__identificacion = identificacion
+        self.__cargo = cargo
+
+    def get_datos(self):
+        return f"{self.__nombre} {self.__apellido} - ID: {self.__identificacion} - Cargo: {self.__cargo}"
+    
+    @abstractmethod
+    def calcular_salario_neto(self):
+        pass
+
+class EmpleadoFijo(Empleado):
+    def __init__(self, nombre, apellido, identificacion, cargo, salario_base):
+        super().__init__(nombre, apellido, identificacion, cargo)
+        self.salario_base = salario_base
+
+    def calcular_salario_neto(self):
+        descuento_salud = self.salario_base * 0.04
+        descuento_pension = self.salario_base * 0.04
+        return self.salario_base - descuento_salud - descuento_pension
+
+class EmpleadoContratado(Empleado):
+    def __init__(self, nombre, apellido, identificacion, cargo, valor_hora, horas_trabajadas):
+        super().__init__(nombre, apellido, identificacion, cargo) 
+        self.valor_hora = valor_hora
+        self.horas_trabajadas = horas_trabajadas
+
+    def calcular_salario_neto(self):
+        return self.valor_hora * self.horas_trabajadas
+    
+# ====================== SIMULACION ========================
+empleados = [
+    EmpleadoFijo("Ana", "Perez", "1010", "Analista", 2500000),
+    EmpleadoContratado("Luis", "Lopez", "2020", "Instructor", 40000, 80)
+]
+
+for e in empleados:
+    print(e.get_datos())
+    print("Salario neto:", e.calcular_salario_neto(), "\n")
